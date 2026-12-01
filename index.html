@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cores do Pintor · Grupo Chiquinho</title>
+<meta name="description" content="Catálogo de cores prontas Suvinil, Martins e Futura para pintores. Monte a lista da obra e peça pelo WhatsApp do Grupo Chiquinho.">
+<meta name="theme-color" content="#0c3b52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cores Pintor">
+<style>
+:root{--azul:#0c3b52;--laranja:#e8611c;--verde:#1f9d55;--txt:#1b1d21;--sub:#5c6570;--borda:#dde3e7;--fundo:#f4f6f7;--nav:64px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:var(--azul);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;position:sticky;top:0;z-index:20}
+.topo{display:flex;align-items:center;gap:10px}
+.topo img{width:34px;height:34px;border-radius:8px}
+.topo h1{margin:0;font-size:18px;line-height:1.15;flex:1}
+.topo h1 small{display:block;font-size:12px;font-weight:400;opacity:.8}
+#instalar{display:none;background:var(--laranja);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px}
+.busca{display:block;margin-top:10px;position:relative}
+.busca input{width:100%;height:44px;border:0;border-radius:10px;padding:0 14px 0 40px;font-size:16px;background:#fff;color:var(--txt)}
+.busca svg{position:absolute;left:12px;top:12px;width:20px;height:20px;stroke:var(--sub)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;background:var(--fundo)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--borda);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.sep{flex:none;width:1px;background:var(--borda);margin:4px 2px}
+main{padding:8px 12px calc(var(--nav) + env(safe-area-inset-bottom) + 20px);max-width:900px;margin:0 auto}
+.view[hidden]{display:none}
+.cont{font-size:13px;color:var(--sub);margin:4px 4px 10px}
+.linha{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:12px;margin:0 0 12px}
+.linha h2{margin:0 0 10px;font-size:15px;color:var(--azul)}
+.linha h2 small{font-weight:400;color:var(--sub);font-size:12px}
+.tag{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--fundo);color:var(--sub);border-radius:20px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cor{border:1px solid #e6eaed;border-radius:10px;overflow:hidden;background:#fff;padding:0;text-align:left;position:relative}
+.cor .am{height:58px;border-bottom:1px solid rgba(0,0,0,.06)}
+.cor b{display:block;font-size:12.5px;font-weight:600;padding:5px 7px 0;line-height:1.2}
+.cor i{display:block;font-style:normal;font-size:11px;color:var(--sub);padding:1px 7px 6px;min-height:20px}
+.cor .ok{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;line-height:20px;text-align:center;display:none}
+.cor.na-lista .ok{display:block}
+.aviso{font-size:12px;color:var(--sub);line-height:1.5;margin:6px 4px 14px}
+.vazio{text-align:center;color:var(--sub);padding:40px 16px}
+.vazio b{display:block;color:var(--txt);font-size:16px;margin-bottom:6px}
+.campo{display:block;margin:0 0 12px}
+.campo span{display:block;font-size:12px;color:var(--sub);margin:0 0 4px 2px}
+.campo input,.it input{width:100%;height:42px;border:1px solid var(--borda);border-radius:8px;padding:0 12px;font-size:16px;background:#fff}
+.it{display:grid;grid-template-columns:48px 1fr 36px;gap:10px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:10px;margin:0 0 8px}
+.it .am{width:48px;height:48px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.it b{display:block;font-size:14px}
+.it small{display:block;color:var(--sub);font-size:12px;margin-bottom:6px}
+.it input{height:36px;font-size:15px}
+.x{width:36px;height:36px;border:0;background:none;color:var(--sub);font-size:22px;border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;padding:13px 16px;font-weight:700;font-size:15px;background:var(--azul);color:#fff;text-decoration:none}
+.btn.wa{background:var(--verde)}
+.btn.lar{background:var(--laranja)}
+.btn.sec{background:#fff;color:var(--azul);border:1px solid var(--borda)}
+.btns{display:grid;gap:8px;margin-top:12px}
+.btns.dois{grid-template-columns:1fr 1fr}
+.comp{display:flex;height:min(56vh,460px);border-radius:12px;overflow:hidden;border:1px solid var(--borda)}
+.comp>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 8px;position:relative;min-width:0}
+.comp b{font-size:13px;line-height:1.2}
+.comp small{font-size:11px;opacity:.85}
+.comp button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#333;font-size:16px;line-height:28px;padding:0}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--borda);display:flex;z-index:30}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--sub);position:relative}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+nav button[aria-current=page]{color:var(--azul);font-weight:700}
+nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--laranja);color:#fff;border-radius:10px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px;display:none}
+.fundo-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;z-index:41;padding:0 16px calc(16px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;transform:translateY(105%);transition:transform .22s ease}
+.sheet.aberta{transform:none}
+.sheet .grande{height:160px;margin:0 -16px;border-radius:18px 18px 0 0;border-bottom:1px solid rgba(0,0,0,.06);position:relative}
+.sheet .grande button{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:20px;line-height:34px;padding:0}
+.sheet h3{margin:14px 0 2px;font-size:20px}
+.sheet p{margin:0;color:var(--sub);font-size:13px}
+.tela{position:fixed;inset:0;z-index:60;display:none;flex-direction:column}
+.tela>div{flex:1;display:flex;align-items:flex-end;padding:20px 18px calc(24px + env(safe-area-inset-bottom));font-weight:700;font-size:18px}
+.tela.lado{flex-direction:row}
+.tela.lado>div{font-size:14px;padding:12px 8px calc(24px + env(safe-area-inset-bottom))}
+.tela .dica{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:0;right:0;text-align:center;font-size:12px;font-weight:400;opacity:.7}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:#1b1d21;color:#fff;border-radius:20px;padding:9px 16px;font-size:13px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#ios{display:none;background:#fff3ea;border:1px solid #f6cdb3;border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 10px;line-height:1.45}
+@media(min-width:700px){.grade{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.cor .am{height:66px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <img src="icons/icon-192.png" alt="">
+    <h1>Cores do Pintor<small>Grupo Chiquinho · Suvinil, Martins e Futura</small></h1>
+    <button id="instalar" type="button">Instalar</button>
+  </div>
+  <label class="busca">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar cor ou linha (gelo, areia, piso…)" autocomplete="off" aria-label="Buscar cor ou linha">
+  </label>
+</header>
+
+<div class="chips" id="chips"></div>
+
+<main>
+  <section class="view" id="v-cores">
+    <div id="ios">📲 <b>Para instalar no iPhone:</b> toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>. <button class="x" style="float:right;height:20px;font-size:16px" id="ios-x" aria-label="Fechar">×</button></div>
+    <p class="cont" id="cont"></p>
+    <div id="linhas"></div>
+    <p class="aviso">As cores na tela são aproximadas e variam com o brilho do celular, o acabamento e a superfície. Confira no leque da loja ou faça um teste antes de pintar. Não achou a cor? A loja prepara milhares de cores na máquina tintométrica: mande o código ou uma foto pelo WhatsApp.</p>
+  </section>
+
+  <section class="view" id="v-lista" hidden>
+    <label class="campo"><span>Obra / cliente (opcional)</span><input id="obra" placeholder="Ex.: Casa da Dona Maria – Rua 7" autocomplete="off"></label>
+    <div id="itens"></div>
+    <div id="lista-acoes"></div>
+  </section>
+
+  <section class="view" id="v-comp" hidden>
+    <div id="comp"></div>
+  </section>
+</main>
+
+<nav>
+  <button type="button" data-v="cores" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg>Cores</button>
+  <button type="button" data-v="lista"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Minha lista<span class="badge" id="b-lista"></span></button>
+  <button type="button" data-v="comp"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg>Comparar<span class="badge" id="b-comp"></span></button>
+</nav>
+
+<div class="fundo-sheet" id="fundo"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-nome"></div>
+<div class="tela" id="tela"></div>
+<div id="toast" role="status"></div>
+
+<script src="cores.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
